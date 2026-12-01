@@ -347,10 +347,10 @@ this.onPointerMove = (e) => {
   }
 
   if (this.touchStart && e.buttons) {
-    const deltaY = this.touchStart[1] - e.clientY;
+    const deltaY = e.clientY - this.touchStart[1];
 
     if (Math.abs(deltaY) > 20) {
-      this.touchForward = deltaY > 0 ? -1 : 1;
+      this.touchForward = deltaY > 0 ? 1 : -1;
     } else {
       this.touchForward = 0;
     }
