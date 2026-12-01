@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Telpa01_01</title>
+    <script src="https://cdn.jsdelivr.net/gh/Alvis1/a-frame-shaderloader@master/js/a-frame-180-a-01.min.js"></script>
+    <script
+        src="https://cdn.jsdelivr.net/gh/Alvis1/a-frame-shaderloader@master/js/a-frame-shaderloader-0.8.js"></script>
+    <script src="navigation_01.js"></script>
+</head>
+
+<body>
+    <a-scene shadow renderer="backend: webgl">
+
+
+        <a-entity shadow gltf-model="url(assets/labyrinth3-3.glb)" position="1 0 0" scale="1 2 1" shader="src: model;
+                      holoColor: #18ffff;
+                      scanDensity: 40;
+                      scanSpeed: 5;
+                      rimPower: 2;
+                      count: 8;
+                      checkColorA: #fafafa;
+                      checkColorB: #212121;
+                      hueColor: #8e6fd8;
+                      hueSpread: 0.35;
+                      hueSpeed: 0.15;
+                      hueBoost: 1.3">
+        </a-entity>
+
+        <a-entity class="navmesh" position="1 0 0" visible="false"
+            obj-model="obj: url(assets/labyrint plane3.obj)"></a-entity>
+
+
+        <a-entity id="rig" position="0 0 0" speed="0.001"
+            navigation="navmesh: .navmesh; exclude: .nav-hole; pointable: .clickable, .blocker">
+            <a-entity id="head" camera look-controls position="0 1.6 0"></a-entity>
+            <a-entity laser-controls="hand: left"></a-entity>
+            <a-entity laser-controls="hand: right"></a-entity>
+        </a-entity>
+
+        <a-sky color="black"></a-sky>
+
+        <a-entity light="intensity: 6; castShadow: true" position="-4.775 4.826 -2.974"></a-entity>
+        <a-entity light="intensity: 0.5; type: ambient"></a-entity>
+
+
+
+    </a-scene>
+</body>
+
+</html>
