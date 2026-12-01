@@ -33,7 +33,7 @@
 
 
         <a-entity id="rig" position="0 0 0" speed="0.001"
-            navigation="navmesh: .navmesh; exclude: .nav-hole; pointable: .clickable, .blocker">
+            navigation="navmesh: .navmesh; exclude: .nav-hole; pointable: .clickable, .blocker; teleport: false"> <!-- change: ; teleport: false added -->
             <a-entity id="head" camera look-controls position="0 1.6 0"></a-entity>
             <a-entity laser-controls="hand: left"></a-entity>
             <a-entity laser-controls="hand: right"></a-entity>

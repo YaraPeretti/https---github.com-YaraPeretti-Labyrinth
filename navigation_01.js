@@ -264,6 +264,8 @@ AFRAME.registerComponent("navigation", {
     this.pressed = new Set();
     this.down = null; // kur nospieda peli / pirkstu
     this.tap = false; // vai šis spiediens vēl skaitās klikšķis
+    this.touchForward = 0; // new 1 by Yara
+    this.touchStart = null; // new 2 by Yara
     this.progress = 1;
     this.v = {
       start: new THREE.Vector3(),
@@ -325,20 +327,43 @@ AFRAME.registerComponent("navigation", {
     this.onPointerDown = (e) => {
       this.down = [e.clientX, e.clientY];
       this.tap = e.button === 0;
+
+      if (e.pointerType ==="touch") {
+        this.touchStart = [e.clientX, e.clientY];
+        this.touchForward = 0; // paragraph new 3 by Yara
+      }
     };
-    this.onPointerMove = (e) => {
-      if (
-        this.tap &&
-        this.down &&
-        e.buttons &&
-        Math.hypot(e.clientX - this.down[0], e.clientY - this.down[1]) >
-          (e.pointerType === "touch" ? 10 : 4)
-      )
-        this.tap = false;
-    };
-    this.onPointerUp = () => {
-      this.down = null;
-    };
+this.onPointerMove = (e) => {
+  if (
+    this.tap &&
+    this.down &&
+    e.buttons &&
+    Math.hypot(
+      e.clientX - this.down[0],
+      e.clientY - this.down[1]
+    ) > (e.pointerType === "touch" ? 10 : 4)
+  ) {
+    this.tap = false;
+  }
+
+  if (this.touchStart && e.buttons) {
+    const deltaY = this.touchStart[1] - e.clientY;
+
+    if (Math.abs(deltaY) > 20) {
+      this.touchForward = deltaY > 0 ? 1 : -1;
+    } else {
+      this.touchForward = 0;
+    }
+  } // whole paragraph new 4 by Yara
+};
+
+this.onPointerUp = () => {
+  this.down = null;
+  this.touchStart = null;
+  this.touchForward = 0;
+};
+
+
     this.onClick = this.onClick.bind(this);
     this.onEnterVR = () =>
       this.setMode(
@@ -483,7 +508,7 @@ AFRAME.registerComponent("navigation", {
     }
 
     // Taustiņi: ej uz to pusi, kur skatās galva (tikai horizontāli)
-    let fwd = 0;
+    let fwd = this.touchForward;
     let side = 0;
     for (const code of this.pressed) {
       fwd += MOVE_KEYS[code][0];
